@@ -122,6 +122,31 @@ ax2.grid(True, alpha=0.3)
 fig2.tight_layout()
 fig2.savefig("meltdown_cdf.png", dpi=150, bbox_inches="tight")
 
+# ============================================================
+# PLOT 3: Hazard Function (Instantaneous Risk)
+# ============================================================
+fig3, ax3 = plt.subplots(figsize=(10, 6))
+
+# Weibull hazard function: h(t) = (ρ/λ) * (t/λ)^(ρ-1)
+t_hazard = np.linspace(0.01, max(T) + 0.5, 200)  # Start at 0.01 to avoid division by zero
+hazard_weibull = (wf.rho_ / wf.lambda_) * (t_hazard / wf.lambda_) ** (wf.rho_ - 1)
+
+ax3.plot(t_hazard, hazard_weibull,
+         color="#d62728",
+         linewidth=2,
+         label="Weibull Hazard Rate")
+
+ax3.set_title("Time-to-Meltdown: Instantaneous Hazard Rate", fontsize=14)
+ax3.set_xlabel("Elapsed Time (hours)", fontsize=12)
+ax3.set_ylabel("Hazard Rate (meltdowns per hour)", fontsize=12)
+ax3.legend(loc="upper left", fontsize=11)
+ax3.grid(True, alpha=0.3)
+fig3.tight_layout()
+
+# Save fig3 as PNG
+fig3.savefig("meltdown_hazard.png", dpi=150, bbox_inches="tight")
+print("Saved hazard plot to meltdown_hazard.png")
+
 plt.show()
 
 # 5. Print Model Summaries

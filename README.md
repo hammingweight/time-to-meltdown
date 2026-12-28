@@ -1,1 +1,1 @@
-# Time-to-Tantrum: A Survival Analysis Approach to Toddler Meltdowns
+# Time-to-Meltdown: A Survival Analysis Approach to Toddler Meltdowns

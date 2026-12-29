@@ -8,6 +8,9 @@ from lifelines.exceptions import ApproximationWarning, StatisticalWarning
 from scipy.special import gamma
 from sklearn.linear_model import LogisticRegression
 
+
+np.random.seed(42)
+
 # Fix QT problems when running in a Conda environment
 os.environ.pop("SESSION_MANAGER", None)
 os.environ["QT_LOGGING_RULES"] = "qt.qpa.theme.gnome=false"

@@ -22,8 +22,11 @@ python meltdown.py
 
 If the code runs successfully, five graphs should be displayed.
 
-### Survival Probability (Figure)
-Figure 1 plots lower and upper bound event probabilities as Kaplan-Meier curves and then assumes that the non-parametric probability can be modelled by a Weibull distribution.
+### Survival Probability (Figure 1)
+We have only a single record per day indicating whether an event happened by (not at) a specified time; i.e. even if a meltdown happened we do not have the precise time at which
+the event happened. This is known as *current status data* or *case I interval censoring* and we cannot plot Kaplan-Meier survival curves based on the precise time of an event,
+instead we need to plot lower and upper estimates of survival properties based on the assumption that an event happened at time 0 or the event happened immediately before we checked
+the event status. Figure 1 plots lower and upper bound event probabilities and then assumes that the non-parametric probability can be modelled by a Weibull distribution.
 
 ![Pronanilty of survival](./meltdown_survival.png)
 

@@ -36,7 +36,7 @@ The Weibull distribution is parameterized by:
 
 The probability that a meltdown has **not** occurred by time *t* is $S(t) = e^{-(t/3.4956)^{4.7563}}$
 
-## Cumulative Event Function (Figure 2)
+### Cumulative Event Function (Figure 2)
 Figure 2 shows the cumulative probability of a meltdown by time $t$ for both the Weibull distribution and Nield's logistic regression distribution.
 
 ![Cumulative distribution function](./meltdown_cdf.png)
@@ -46,3 +46,9 @@ Visually the Weibull and logistic regression CDFs look similar although the equa
 The Weibull CDF: $1 - e^{-(t/3.4956)^{4.7563}}$
 
 The logistic regression CDF: $\frac{1}{1 + e^{7.0587 - 2.2047 \cdot t}}$
+
+### Hazard Rate (Figure 3)
+The shape parameter ρ > 1 indicates an **increasing hazard rate**: the longer the toddler remains awake, the higher the instantaneous risk of a meltdown.
+$h(t) = \frac{\rho}{\lambda} \left(\frac{t}{\lambda}\right)^{\rho - 1} = \frac{4.7563}{3.4956} \left(\frac{t}{3.4956}\right)^{3.7563}$ is shown in figure 3.
+
+![Hazard rate](./meltdown_hazard.png)

@@ -1,7 +1,7 @@
 # Time-to-Meltdown: A Survival Analysis Approach to Toddler Meltdowns
 
 In Chapter 8 of ["Grokking Statistics"](https://www.manning.com/books/grokking-statistics), Thomas Nield develops a fun logistic regression model that relates the probability that his toddler will meltdown
-to the number of hours without a nap. For 25 days, Nield selected a random time *t* (in the approximate range of zero to 6.3 hours) and, then, *t* hours after the toddler had woken from a nap recorded
+to the number of hours without a nap. For 25 days, Nield selected a random time $t$ (in the approximate range of zero to 6.3 hours) and, then, *t* hours after the toddler had woken from a nap recorded
 whether his son had experienced a meltdown in the intervening period. Unsurprisingly, it was more likely that he witnessed a meltdown for larger values of *t*. The imput for the logistic regression
 classifier is the time *t* and the ouput is the probability of a meltdown.
 
@@ -25,8 +25,13 @@ If the code runs successfully, five graphs should be displayed.
 ### Survival Probability (Figure 1)
 We have only a single record per day indicating whether an event happened by (not at) a specified time; i.e. even if a meltdown happened we do not have the precise time at which
 the event happened. This is known as *current status data* or *case I interval censoring* and we cannot plot Kaplan-Meier survival curves based on the precise time of an event,
-instead we need to plot lower and upper estimates of survival properties based on the assumption that an event happened at time 0 or the event happened immediately before we checked
+instead we need to plot lower and upper estimates of survival probabilities based on the assumption that an event happened at time 0 or that the event happened immediately before we checked
 the event status. Figure 1 plots lower and upper bound event probabilities and then assumes that the non-parametric probability can be modelled by a Weibull distribution.
 
 ![Pronanilty of survival](./meltdown_survival.png)
 
+The Weibull distribution is parameterized by:
+- **Scale parameter (λ)**: 3.4956 hours
+- **Shape parameter (ρ)**: 4.7563
+
+The probability that a meltdown has **not** occurred by time *t* is $S(t) = e^{-(t/3.4956)^{4.7563}}$

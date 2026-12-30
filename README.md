@@ -9,4 +9,15 @@ Time-to-event models usually use the tools of survival analysis rather than vani
 survival analysis techniques that predict the time to a hazard event." Since, it's a fun example to illustrate logistic regression, this repository shamelessly steals Nield's data to demonstrate
 the techniques of survival analysis and to compare the resultant model with Nield's logistic regression model.
 
+## Checking out and running the code
+Ideally you'll have [`anaconda`](https://www.anaconda.com/download) installed to run this.
+
+```
+git clone https://github.com/hammingweight/time-to-meltdown.git
+cd time-to-meltdown/
+conda env create -f environment.yml 
+conda activate time-to-meltdown
+python meltdown.py 
+```
+
 

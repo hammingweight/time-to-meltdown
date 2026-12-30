@@ -35,3 +35,14 @@ The Weibull distribution is parameterized by:
 - **Shape parameter (ρ)**: 4.7563
 
 The probability that a meltdown has **not** occurred by time *t* is $S(t) = e^{-(t/3.4956)^{4.7563}}$
+
+## Cumulative Event Function (Figure 2)
+Figure 2 shows the cumulative probability of a meltdown by time $t$ for both the Weibull distribution and Nield's logistic regression distribution.
+
+![Cumulative distribution function](./meltdown_cdf.png)
+
+Visually the Weibull and logistic regression CDFs look similar although the equations defining them are not obviously similar.
+
+The Weibull CDF: $1 - e^{-(t/3.4956)^{4.7563}}$
+
+The logistic regression CDF: $\frac{1}{1 + e^{7.0587 - 2.2047 \cdot t}}$

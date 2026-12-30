@@ -7,7 +7,7 @@ classifier is the time *t* and the ouput is the probability of a meltdown.
 
 Time-to-event models usually use the tools of survival analysis rather than vanilla regression methods. In fact, Nield says precisely that on page 245: "We could get more advanced in our modeling and use 
 survival analysis techniques that predict the time to a hazard event." Since, it's a fun example to illustrate logistic regression, this repository shamelessly steals Nield's data to demonstrate
-the techniques of survival analysis and to compare the resultant model with Nield's logistic regression model.
+the techniques of survival analysis and to compare the resultant model with Nield's logistic regression model. The new model fits a Weibull curve to approximate the time-to-meltdown events. 
 
 ## Checking out and running the code
 Ideally you'll have [`anaconda`](https://www.anaconda.com/download) installed to run this.
@@ -20,4 +20,10 @@ conda activate time-to-meltdown
 python meltdown.py 
 ```
 
+If the code runs successfully, five graphs should be displayed.
+
+### Survival Probability (Figure)
+Figure 1 plots lower and upper bound event probabilities as Kaplan-Meier curves and then assumes that the non-parametric probability can be modelled by a Weibull distribution.
+
+![Pronanilty of survival](./meltdown_survival.png)
 

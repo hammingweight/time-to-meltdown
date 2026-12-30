@@ -97,6 +97,17 @@ ax1.grid(True, alpha=0.3)
 fig1.tight_layout()
 fig1.savefig("meltdown_survival.png", dpi=150, bbox_inches="tight")
 
+# 5. Print Model Summaries
+print("\n--- Weibull Model Summary ---")
+wf.print_summary()
+
+print(f"\nWeibull Scale Parameter (λ): {wf.lambda_:,.4f}")
+print(f"Weibull Shape Parameter (ρ): {wf.rho_:,.4f}")
+
+print(f"\n--- Logistic Regression Coefficients ---")
+print(f"Intercept (b0): {b0:.4f}")
+print(f"Coefficient (b1): {b1:.4f}")
+
 # ============================================================
 # PLOT 2: Cumulative Distribution Function (CDF)
 # ============================================================

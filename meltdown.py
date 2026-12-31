@@ -129,10 +129,22 @@ wf.plot_cumulative_density(
 
 # Add Nield's logistic regression sigmoid
 ax2.plot(x_logistic, y_logistic, 
-         color="#2ca02c",  # Green
+         color="#2ca02c",
          linestyle=":", 
          linewidth=2,
          label="Logistic Regression (Nield)")
+
+# Add the raw data points (binary observations)
+# E=1 (meltdown observed): point at (T, 1)
+# E=0 (no meltdown by T): point at (T, 0)
+ax2.scatter(T, E, 
+            color="black", 
+            s=40, 
+            alpha=0.6,
+            edgecolors="white",
+            linewidth=0.5,
+            zorder=5,
+            label="Observed data (0 = no meltdown, 1 = meltdown)")
 
 # Set colors for the lifelines curves
 lines = ax2.get_lines()
@@ -146,7 +158,10 @@ ax2.set_ylabel("Probability of Meltdown by Time t (CDF)", fontsize=12)
 ax2.legend(loc="upper left", fontsize=11)
 ax2.grid(True, alpha=0.3)
 fig2.tight_layout()
+
+# Save fig2 as PNG
 fig2.savefig("meltdown_cdf.png", dpi=150, bbox_inches="tight")
+print("Saved CDF plot to meltdown_cdf.png")
 
 # ============================================================
 # PLOT 3: Hazard Function (Instantaneous Risk)

@@ -9,6 +9,17 @@ Time-to-event models usually use the tools of survival analysis rather than vani
 survival analysis techniques that predict the time to a hazard event." Since, it's a fun example to illustrate logistic regression, this repository shamelessly steals Nield's data to demonstrate
 the techniques of survival analysis and to compare the resultant model with Nield's logistic regression model. The new model fits a Weibull curve to approximate the time-to-meltdown events. 
 
+
+## Dataset
+
+The dataset consists of 25 observations from Thomas Nield's *Grokking Statistics* (Chapter 8).
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Status time t (hours)** | 0.1 | 0.5 | 0.7 | 1.2 | 1.2 | 1.5 | 1.6 | 1.9 | 2.5 | 2.5 | 2.7 | 3.2 | 3.3 | 3.7 | 3.8 | 4.1 | 4.5 | 4.5 | 4.5 | 5.0 | 5.1 | 5.6 | 5.7 | 6.2 | 6.3 |
+| **Meltdown observed** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+**Summary:** 16 meltdowns observed (64%), 9 right-censored observations (36%).
 ## Checking out and running the code
 Ideally you'll have [`anaconda`](https://www.anaconda.com/download) installed to run this.
 

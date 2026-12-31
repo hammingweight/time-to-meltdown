@@ -39,7 +39,7 @@ the event happened. This is known as *current status data* or *case I interval c
 instead we need to plot lower and upper estimates of survival probabilities based on the assumption that an event happened at time 0 or that the event happened immediately before we checked
 the event status. Figure 1 plots lower and upper bound event probabilities and then assumes that the non-parametric probability can be modelled by a Weibull distribution.
 
-![Pronanilty of survival](./meltdown_survival.png)
+![Probabilty of survival](./meltdown_survival.png)
 
 The Weibull distribution is parameterized by:
 - **Scale parameter (λ)**: 3.4956 hours
@@ -63,3 +63,13 @@ The shape parameter ρ > 1 indicates an **increasing hazard rate**: the longer t
 $h(t) = \frac{\rho}{\lambda} \left(\frac{t}{\lambda}\right)^{\rho - 1} = \frac{4.7563}{3.4956} \left(\frac{t}{3.4956}\right)^{3.7563}$ is shown in figure 3.
 
 ![Hazard rate](./meltdown_hazard.png)
+
+### Probability Density Functions (Figure 4)
+While the CDFs for the Weibull and logistic regressions appear very similar, the underlying probability density functions are less similar as seen
+in figure 4.
+
+![Probability density functions](./meltdown_pdf.png)
+
+### Mean time to Meltdown Confidence Intervals (Figure 5)
+
+![Mean time to Meltdown CI](./meltdown_bootstrap.png)

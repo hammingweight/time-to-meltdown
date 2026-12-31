@@ -19,6 +19,7 @@ os.environ["QT_LOGGING_RULES"] = "qt.qpa.theme.gnome=false"
 warnings.filterwarnings("ignore", category=ApproximationWarning)
 warnings.filterwarnings("ignore", category=StatisticalWarning)
 
+# fmt: off
 # 1. The Data (from Grokking Statistics, Chapter 8)
 T = np.array([0.1, 0.5, 0.7, 1.2, 1.2, 1.5, 1.6, 1.9,
               2.5, 2.5, 2.7, 3.2, 3.3, 3.7, 3.8, 4.1,
@@ -28,6 +29,7 @@ E = np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
               1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0,
               1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
 
+# fmt: on
 # 2. Formulate as Current Status (Interval) Censoring
 lower_bound = np.where(E == 1.0, 0.0, T)
 upper_bound = np.where(E == 1.0, T, np.inf)

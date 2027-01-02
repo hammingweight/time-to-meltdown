@@ -3,6 +3,11 @@
 > *"We should treat all the trivial things of life very seriously."*  
 > — Oscar Wilde
 
+## Survival Analysis
+Survival analysis is the use of statistical techniques to study survival times. However, the methods of survival analysis are applicable to events other than death and, more generally, it can be 
+used for other *time-to-event* studies such as organ failure or customer churn. What makes survival analysis particularly interesting is the need to account for incomplete data such as when a 
+patient drops out of a study and is lost to follow-up.
+
 In Chapter 8 of ["Grokking Statistics"](https://www.manning.com/books/grokking-statistics), Thomas Nield develops a fun logistic regression model that relates the probability that his toddler will meltdown
 to the number of hours without a nap. For 25 days, Nield selected a random time $t$ (in the approximate range of zero to 6.3 hours) and, then, *t* hours after the toddler had woken from a nap recorded
 whether his son had experienced a meltdown in the intervening period. Unsurprisingly, it was more likely that he witnessed a meltdown for larger values of *t*. The imput for the logistic regression
